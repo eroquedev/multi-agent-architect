@@ -38,7 +38,10 @@ Identify the requested action (via slash-style command or natural language) and 
 
 > **Non-Intrusive Rules:**
 > - **Respect the existing stack:** Never force package manager migrations (`npm`, `pnpm`, `yarn`, `bun`, `cargo`, `uv`, etc.) or remove existing `docs/` files during `init`.
-> - **Safe Idempotent Merge:** If `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `context/`, or `.agents/` already exist, preserve and merge the user's custom rules, skills, and `resources/*` instead of overwriting them blindly.
+> - **Safe Idempotent Merge & Legacy Migration:** If `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.cursor/rules`, `context/`, or `.agents/` already exist (from another tool or a legacy setup):
+>   1. *Rescue without loss:* Extract all domain invariants, business rules, custom skills, `context/`, and `resources/*` folders without deleting `docs/` or project assets.
+>   2. *Restructure to current standard:* Consolidate rescued domain rules into `AGENTS.md` (single source of truth + the 3 Autonomous Directives), convert monolithic provider files into thin 5–8 line adapters, remove obsolete manual session protocols or outdated model restrictions, and refresh `.agents/agents/*.md` models from the live catalog.
+>   3. *Verify integrity:* Confirm zero domain invariants or custom skills were lost.
 > - **Strict Secret Hygiene:** **NEVER** read `.env`, `.env.local`, `.pem`, `.key`, or credential files. Discover environment variable names strictly from `.env.example` / `.env.template` or by scanning code references (`process.env.*`, `import.meta.env.*`, `os.environ`, `std::env`). Verify `.env` is listed in `.gitignore`.
 > - *(Exception: If the working directory is empty for a brand-new Greenfield project, run Phase 1 interactive consulting from [`./references/orchestration-templates.md`](./references/orchestration-templates.md) first.)*
 

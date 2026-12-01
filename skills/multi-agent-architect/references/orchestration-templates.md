@@ -12,6 +12,7 @@ To avoid loading identical instructions twice when an IDE/CLI reads both `AGENTS
   2. **Post-Task Auto-Sync:** *"Upon completing any relevant task, automatically delegate to `@code-explorer` (Tier 4) to update the Permanent Layer (when structure, schemas, endpoints, dependencies, skills, or subagents change) and the Ephemeral Layer (recording progress, recommended commit, and next backlog items)."*
   3. **Automatic Quota Failover:** *"Each subagent declares `model:` and `fallback_model:`. On quota exhaustion, seamlessly fall back to `fallback_model:`."*
 - **Optional Provider Adapters (Thin 5–8 Line Pointer):** Only create a tool-specific adapter (e.g., `GEMINI.md`, `CLAUDE.md`, `.cursor/rules`) when required by the developer's active client, pointing directly to `AGENTS.md` and `context/`.
+- **Legacy / Pre-Existing Orchestration Migration:** When a project already contains monolithic `GEMINI.md` / `CLAUDE.md` files, inverted `AGENTS.md` pointers, deprecated model IDs, or manual start/close session protocols, extract and preserve 100% of its business invariants, `context/`, and `.agents/skills/*` while restructuring root files to the Single-Source `AGENTS.md` + Thin Adapter pattern and updating `.agents/agents/*.md` to live 4-Tier models.
 
 ---
 
