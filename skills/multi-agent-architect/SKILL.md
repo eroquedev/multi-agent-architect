@@ -62,7 +62,7 @@ Identify the requested action (via slash-style command or natural language) and 
    - **Avoid Double Token Loading:** Write the complete orchestration rules, subagent matrix, and the **3 Autonomous Directives** inside **`AGENTS.md`** as the single source of truth. Only if the active AI tool requires its own entry file (e.g., `GEMINI.md`, `CLAUDE.md`, `.cursor/rules`), create a thin 5–8 line adapter pointing to `AGENTS.md` and `context/`:
      1. *Full-Delegation Orchestration* (Orchestrator plans/designs and delegates exploration to `@code-explorer` under a strict Exploration Budget).
      2. *Silent Context Recovery* (Orchestrator silently reads `context/` at task start or after chat history compaction).
-     3. *Post-Task Auto-Sync* (`@code-explorer` automatically updates the Permanent Layer on structural/skill/agent changes and the Ephemeral Layer after each completed task).
+     3. *Post-Task Auto-Sync* (`@code-explorer` automatically updates the Permanent Layer on structural/skill/agent changes and the Ephemeral Layer after each completed task—including operational, MCP, or deployment milestones without local code diffs that close backlog items).
 5. **Clean Summary:**
    - Display the created/merged file tree and conclude with a brief 4-line note listing the optional follow-up actions: `/multi-agent-architect models`, `/multi-agent-architect stack`, and `/multi-agent-architect skills`.
 
@@ -92,4 +92,4 @@ When the user invokes `/multi-agent-architect skills`:
 1. **Layer 1 — Universal Core Skills:** Select 2–3 relevant cross-cutting skills from [`./references/core-skills.md`](./references/core-skills.md) (security/OWASP, TDD/debugging/review, E2E testing, UI/a11y, or docs/office workflows).
 2. **Layer 2 — Live Stack-Specific Search:** Search the ecosystem (`skills.sh`, `npx skills find <tech>`, GitHub) for 2–3 active, well-adopted skills tailored to the project's specific frameworks/languages. Verify repository legitimacy, recent commits, and adoption signals before recommending.
 3. **Structured Presentation:** Present both lists clearly with **Skill Name**, **Value for this Project**, **Official URL**, and **Install Command** adapted to the project's actual package manager (`npx`, `pnpm dlx`, or `bunx`).
-4. **Install Only on Confirmation:** Install external skills only after explicit user selection and record them in the Permanent Layer (`context/`).
+4. **Install Only on Confirmation & Bind to Subagents:** Install external skills only after explicit user selection, record them in the Permanent Layer (`context/`), and map them to the `skills:` frontmatter of matching domain subagents in `.agents/agents/*.md` (confirming with the user if role assignment is ambiguous).
