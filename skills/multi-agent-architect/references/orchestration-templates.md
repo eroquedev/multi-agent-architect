@@ -77,3 +77,18 @@ When invoked in an empty directory to start a brand-new project:
    - Pause and ask for approval before scaffolding.
 2. **Phase 2 — Full Scaffolding (Upon Approval):**
    - Create the project skeleton (including `.env.example` and `.gitignore` with `.env`), `context/`, `.agents/skills/`, `.agents/agents/`, `AGENTS.md`, and thin provider adapter(s), then list the optional follow-up actions (`models`, `stack`, `skills`).
+
+---
+
+## 6. Quick Skill-to-Subagent Binding Matrix (Action 4: `skills`)
+
+When binding newly installed external skills to `.agents/agents/*.md`, use this domain mapping as default (confirm with the user if a skill spans multiple roles):
+
+| Skill Domain / Category | Target Subagent(s) |
+| :--- | :--- |
+| Backend frameworks, APIs, auth (`fastify-*`, `express-*`, `nestjs-*`) | `backend-specialist` |
+| Databases, SQL, migrations, ORMs (`postgres-*`, `prisma-*`, `supabase-*`) | `data-specialist` |
+| Containers, CI/CD, cloud deploy, monorepo (`docker-*`, `coolify-*`, `pnpm-*`) | `platform-specialist` |
+| Security, OWASP, testing, E2E, lint (`code-security`, `playwright-*`, `vitest-*`) | `qa-auditor` *(+ `backend-specialist` for security)* |
+| Frontend, UI/UX, styling, a11y (`astro-*`, `react-*`, `tailwind-*`, `a11y-*`) | `ui-ux-specialist` |
+| System design, architecture, contracts | `system-architect` |
